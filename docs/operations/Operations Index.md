@@ -19,6 +19,10 @@ last_reviewed: 2026-06-28
 
 [observability.md](observability.md)
 
+## Continuidade e recuperação
+
+[continuidade-e-recuperacao.md](continuidade-e-recuperacao.md) — DR/BCP, RPO/RTO, cenários de desastre e lacunas conhecidas (**em construção**)
+
 ## Runbooks
 
 [docs/runbooks/](../runbooks/) — procedimentos operacionais
