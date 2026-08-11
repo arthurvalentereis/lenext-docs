@@ -1,7 +1,7 @@
 ---
 title: Integrações Lenext
 tags: [architecture, integrations]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-08-10
 aliases: [Integrações Lenext]
 ---
 
@@ -42,7 +42,9 @@ Catálogo de sistemas externos consumidos pelo ecossistema Lenext.
 | Integração | Consumidor | Propósito |
 |------------|------------|-----------|
 | SMS Hub Lenext | [[TaskManager]] | SMS em massa |
-| Hostinger SMTP | Workers, backends | E-mail transacional |
+| Hostinger SMTP | Workers, backends | E-mail transacional (legado — migrar para [[API Email]]) |
+| [[Mailgun]] | [[API Email]] | Domínios de envio, envio e recebimento de e-mail |
+| [[Resend]] | `lenext-marketing-docs`, [[API Email]] (fase 4) | E-mail marketing e, futuramente, transacional |
 
 ## IA
 

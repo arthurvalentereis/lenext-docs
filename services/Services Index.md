@@ -2,7 +2,7 @@
 title: Services Index
 tags: [index, services]
 aliases: [Services Index, Serviços Index]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-08-10
 ---
 
 # Services Index
@@ -18,6 +18,7 @@ last_reviewed: 2026-06-28
 | [[Lenext Banking]] | Microserviço | [Lenext Banking Service](lenext-banking/Lenext Banking Service.md) | `01-apis/boleto-net-core` |
 | LMS Integration API | Microserviço | [LMS Integration API](lms-integration-api/LMS Integration API.md) | `01-apis/lms-integration-api` |
 | API SMS | Microserviço | [API SMS](api-sms/API SMS.md) | `01-apis/api-sms` |
+| API Email | Microserviço | [API Email](api-email/API Email.md) | `Plataforma/api-email-integrations` |
 | MessageApp | Legado | [MessageApp](message-app/MessageApp.md) | `MessageApp` |
 | LMS Web | Frontend | [LMS Web](lms-web-lovable/LMS Web.md) | `04-web/lms-web-lovable` |
 | Portal do Cliente | Frontend | [Portal do Cliente](lms-web-client-portal/Portal do Cliente.md) | `04-web/lms-web-client-portal` |

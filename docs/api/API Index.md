@@ -2,7 +2,7 @@
 title: API Index
 tags: [index, api]
 aliases: [API Index]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-08-10
 ---
 
 # Catálogo de APIs
@@ -18,6 +18,7 @@ last_reviewed: 2026-06-28
 | [[Lenext Banking]] | Azure `lenext-banking` | Swagger dev |
 | LMS Integration API | Azure | Repo `ARCHITECTURE.md` |
 | [[TaskManager]] | Windows Service | Swagger dev only |
+| [[API Email]] | A definir (planejado) | [API Email Index](api-email/API Email Index.md) |
 
 ## Documentar novo endpoint
 
