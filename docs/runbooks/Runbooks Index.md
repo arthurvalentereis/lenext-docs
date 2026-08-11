@@ -11,6 +11,7 @@ Procedimentos operacionais. Template: [runbook-template.md](../../templates/runb
 
 | Runbook | Serviço | Descrição |
 |---------|---------|-----------|
+| [restore-sql-server.md](restore-sql-server.md) | SQL Server | Restaurar banco — corrupção, exclusão acidental, *point-in-time*, reconstrução da instância |
 | (a criar) | TaskManager | Fila SMS parada |
 | (a criar) | RabbitMQ | Mensagens acumuladas |
 | (a criar) | Letmesee | API indisponível |

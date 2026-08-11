@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph agenda [Agendadores]
+        TS["Task Scheduler (Windows)<br/>diario 20:30"]
+        AG["SQL Server Agent<br/>a cada 15 min"]
+        VSS["Ferramenta VSS de terceiro<br/>diario ~02:35<br/>NAO IDENTIFICADA"]
+    end
+
+    subgraph exec [Execucao]
+        BAT["backupdb.bat"]
+        PROC["master.dbo.usp_BackupTransactionLogs"]
+    end
+
+    SQL[("SQL Server 2022 Developer<br/>LNT-BD / LENEXTSQL<br/>19 bancos + master, model, msdb")]
+
+    subgraph disco ["Disco local C:/Tasks/Backup-Databases"]
+        FULL["yyyy-MM-dd / banco /<br/>banco_FULL_stamp.bak"]
+        LOG["yyyy-MM-dd / banco /<br/>banco_LOG_stamp.trn"]
+    end
+
+    LIMPA["Limpar-Backups.ps1<br/>retencao 15d (1d p/ analitycs)"]
+    HB["BetterStack heartbeat"]
+    TESTE["Test-RestoreBackup.ps1<br/>execucao manual"]
+    OFF["Copia offsite<br/>NAO IMPLEMENTADA"]
+
+    TS --> BAT
+    BAT -->|"1. BACKUP DATABASE<br/>COPY_ONLY, COMPRESSION, CHECKSUM, INIT"| SQL
+    SQL --> FULL
+    BAT -->|"2. RESTORE VERIFYONLY WITH CHECKSUM"| SQL
+    BAT -->|"3. so se 22/22 OK"| LIMPA
+    BAT -->|"4. so se 22/22 OK"| HB
+
+    AG --> PROC
+    PROC -->|"BACKUP LOG<br/>COMPRESSION, CHECKSUM"| SQL
+    SQL --> LOG
+
+    VSS -.->|"snapshot VDI, device_type 7<br/>destino desconhecido"| SQL
+
+    FULL --> TESTE
+    LOG --> TESTE
+
+    FULL -.-> OFF
+    LOG -.-> OFF
+
+    classDef gap fill:#fee,stroke:#c00,stroke-width:2px;
+    class OFF,VSS gap;

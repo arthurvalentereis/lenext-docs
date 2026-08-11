@@ -46,7 +46,7 @@ Definir o valor **real** (o que conseguimos hoje), não o desejado. Comprometer 
 
 | Componente | RPO real | RTO real | Como foi medido |
 |---|---|---|---|
-| SQL Server | ⟨DEFINIR — backup de log é diário; confirmar se há *point-in-time* dentro do dia⟩ | ⟨DEFINIR — usar o tempo do restore já validado⟩ | ⟨DEFINIR⟩ |
+| SQL Server | **15 minutos** | Segundos para bancos pequenos; ⟨DEFINIR para `customer` e `companies_people_analitycs`⟩ | Backup de log a cada 15 min desde 07/08/2026; restore validado em `tickets` (3s) — ver [backup-sql-server.md](backup-sql-server.md) |
 | Azure App Services | Sem perda de dado (stateless) | ⟨DEFINIR — tempo de redeploy⟩ | |
 | MongoDB Atlas | ⟨DEFINIR — conforme tier⟩ | ⟨DEFINIR⟩ | |
 | Workers / Jobs | Sem perda (filas duráveis) | ⟨DEFINIR — hoje o deploy é manual⟩ | |
@@ -55,20 +55,27 @@ Definir o valor **real** (o que conseguimos hoje), não o desejado. Comprometer 
 
 ### SQL Server (on-premise) — ✅ implementado
 
+Detalhamento completo em **[backup-sql-server.md](backup-sql-server.md)**.
+
 | Item | Definição |
 |---|---|
-| Estratégia | **Full + log** |
-| Frequência | **Diária** |
-| Retenção | **30 dias** |
-| Cópia offsite | Replicada para fora do ambiente físico principal |
-| Restauração | **Já executada e validada com sucesso** |
+| Estratégia | **Full + log** — full diário 20:30; log a cada **15 minutos** |
+| Cobertura | 19 bancos de usuário + `master`, `model`, `msdb` |
+| Retenção | **15 dias** (1 dia para `companies_people_analitycs`, por volume) |
+| Verificação | `CHECKSUM` em todo backup + `RESTORE VERIFYONLY` automático a cada full |
+| Point-in-time | Sim, granularidade de 15 minutos |
+| Restauração | **Validada em 07/08/2026** — `tickets`, com `DBCC CHECKDB`, 3s |
+| Cópia offsite | ⚠️ **não implementada** — ver abaixo |
 
-Falta documentar:
-
-- ⟨DEFINIR: destino da cópia offsite⟩
-- ⟨DEFINIR: data da última validação de restore e tempo decorrido — vira o RTO real⟩
-- ⟨DEFINIR: o backup é verificado automaticamente (checksum / restore de teste), ou só gerado?⟩
-- ⟨DEFINIR: com backup de log diário, o *point-in-time recovery* cobre qual janela? Isso determina o RPO real e responde o cenário 3.⟩
+> [!danger] Divergência com o que foi informado em due diligence
+> A resposta enviada ao cliente em agosto/2026 afirmava **retenção de 30 dias** e **cópia replicada para fora do ambiente físico principal**. Nenhuma das duas se confirma na rotina auditada em 07/08/2026:
+>
+> - A retenção real é de **15 dias** (1 dia no banco maior).
+> - **Não há cópia offsite.** Backups e bancos residem no mesmo disco (`C:` do LNT-BD); a linha de cópia para `\\192.168.0.200\backup\` está comentada no script desde sempre.
+>
+> Existe um **snapshot VSS diário às 02:35** feito por ferramenta de terceiro não identificada, que *pode* replicar para fora — mas isso não está confirmado e ninguém na equipe sabe operar o produto. Enquanto não for identificado, não pode ser contado como controle.
+>
+> **Ação necessária:** confirmar a ferramenta e seu destino, ou implementar a cópia offsite, e então corrigir a informação junto ao cliente. Ver [[Compromissos e Pendencias]].
 
 ### Bases gerenciadas
 
@@ -82,13 +89,13 @@ Falta documentar:
 
 ## 4. Cenários de desastre e resposta
 
-Cada cenário deve terminar em um runbook executável. Hoje [docs/runbooks/](../runbooks/) está vazio.
+Cada cenário deve terminar em um runbook executável. O primeiro deles já existe.
 
 | # | Cenário | Probabilidade | Impacto | Resposta | Runbook |
 |---|---|---|---|---|---|
-| 1 | Corrupção ou perda da base SQL | Baixa | Crítico | Restaurar do backup mais recente | ⟨criar⟩ |
-| 2 | Perda do ambiente físico on-premise | Muito baixa | Crítico | Restaurar da cópia offsite em novo ambiente | ⟨criar⟩ |
-| 3 | Exclusão acidental de dados (erro humano) | **Média** | Alto | Restore *point-in-time* | ⟨criar⟩ |
+| 1 | Corrupção ou perda da base SQL | Baixa | Crítico | Restaurar do backup mais recente | ✅ [restore-sql-server](../runbooks/restore-sql-server.md) |
+| 2 | Perda do ambiente físico on-premise | Muito baixa | Crítico | Restaurar da cópia offsite em novo ambiente | ⚠️ [cenário D](../runbooks/restore-sql-server.md#cenário-d--reconstruir-a-instância-inteira) — **bloqueado: não há cópia offsite** |
+| 3 | Exclusão acidental de dados (erro humano) | **Média** | Alto | Restore *point-in-time* (janela de 15 min) | ✅ [cenários A e B](../runbooks/restore-sql-server.md#remediação) |
 | 4 | Indisponibilidade de provedor cloud (Azure) | Baixa | Crítico | ⟨DEFINIR: aguardar restabelecimento ou redeploy em outra região?⟩ | ⟨criar⟩ |
 | 5 | Ransomware / comprometimento | Baixa | Crítico | ⟨DEFINIR: a cópia offsite é imutável / isolada de credenciais de produção?⟩ | ⟨criar⟩ |
 | 6 | Perda de worker/job on-premise | Média | Alto | Reinstalar serviço; filas retêm mensagens | ⟨criar⟩ |
@@ -130,7 +137,7 @@ Plano não testado não é plano. Um documento escrito e nunca exercitado falha 
 
 | Teste | Frequência | Última execução | Responsável |
 |---|---|---|---|
-| Restauração de backup em ambiente isolado | ⟨DEFINIR — sugestão: semestral⟩ | ✅ já executado, ⟨definir data⟩ | ⟨DEFINIR⟩ |
+| Restauração de backup em ambiente isolado | ⟨DEFINIR — sugestão: mensal, em rodízio de bancos⟩ | ✅ **07/08/2026** — `tickets`, CHECKDB OK, 3s. Script: `Test-RestoreBackup.ps1` | ⟨DEFINIR⟩ |
 | Teste de mesa (*tabletop*) dos cenários | ⟨DEFINIR — sugestão: anual⟩ | Nunca | ⟨DEFINIR⟩ |
 | Revisão deste documento | Semestral | 03/08/2026 | ⟨DEFINIR⟩ |
 
@@ -145,14 +152,19 @@ Registro honesto do que ainda não está coberto. Ter isto escrito é sinal de m
 
 | Lacuna | Risco | Prioridade |
 |---|---|---|
+| **Backups no mesmo disco dos bancos, sem cópia offsite** | Falha de disco elimina dados **e** backups simultaneamente; cenário 2 fica sem resposta | **Alta** |
+| Ferramenta do snapshot VSS (02:35) não identificada | Existe backup que a equipe não sabe restaurar; impede validar a afirmação de offsite feita ao cliente | **Alta** |
+| Job de backup de log sem monitoramento externo | Cadeia pode parar sem ninguém notar — já ocorreu em 07/08/2026, detectado por acaso | Alta |
 | SQL Server on-premise sem redundância/failover documentada | RTO depende inteiramente do tempo de restore | Alta |
-| Runbooks inexistentes — todos marcados "(a criar)" | Recuperação depende de memória de indivíduo | Alta |
+| Runbooks dos cenários 4 a 7 ainda inexistentes | Recuperação depende de memória de indivíduo | Média |
 | Deploy de workers/jobs é manual | Recuperação lenta e sujeita a erro | Média |
 | Secrets em `appsettings` ([ADR-004](../adr/ADR-004-secrets-management.md)) | Dificulta reconstrução de ambiente | Média |
 | Teste de mesa nunca executado | Plano não validado end-to-end | Média |
 
 ## Relacionado
 
+- [backup-sql-server.md](backup-sql-server.md) — estratégia de backup do SQL Server, fluxo e reconstrução
+- [restore-sql-server.md](../runbooks/restore-sql-server.md) — runbook de restauração
 - [deployment.md](../architecture/deployment.md) — topologia e ambientes
 - [observability.md](observability.md) — monitoramento e alertas
 - [Security Index](../security/Security%20Index.md)

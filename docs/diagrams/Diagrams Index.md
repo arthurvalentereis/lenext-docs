@@ -15,6 +15,7 @@ Diagramas Mermaid embutidos nos docs de arquitetura. Arquivos reutilizáveis nes
 | [messaging-ecosystem-map.md](messaging-ecosystem-map.md) | Redirect → [[Mapa Lenext]] |
 | [event-flows.mmd](event-flows.mmd) | Fluxo geral RabbitMQ (producers → filas → consumers) |
 | [deployment-topology.mmd](deployment-topology.mmd) | Topologia deploy |
+| [backup-sql-server-flow.mmd](backup-sql-server-flow.mmd) | Fluxo de backup do SQL Server — agendadores, scripts, destinos e lacunas |
 
 C4 completo em:
 

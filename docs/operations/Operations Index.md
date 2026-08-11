@@ -23,6 +23,10 @@ last_reviewed: 2026-06-28
 
 [continuidade-e-recuperacao.md](continuidade-e-recuperacao.md) — DR/BCP, RPO/RTO, cenários de desastre e lacunas conhecidas (**em construção**)
 
+## Backup
+
+[backup-sql-server.md](backup-sql-server.md) — rotina de backup do SQL Server: fluxo, agendamentos, retenção, validação e reconstrução do zero. RPO de 15 min.
+
 ## Runbooks
 
 [docs/runbooks/](../runbooks/) — procedimentos operacionais
