@@ -97,14 +97,31 @@ public interface IEmailProvider
 Resend entrar depois sem mexer em `Application`, mesmo devolvendo um formato diferente do
 Mailgun.
 
-## Modelo multi-tenant
+## Modelo multi-tenant — dois níveis
 
-A Plataforma tem **uma conta Mailgun**. A separação por produto/cliente é interna: cada
-domínio pertence a um `TenantId`, e todo endpoint é escopado por ele. A credencial do
-provider é configuração do serviço, não dado de tenant.
+A Plataforma tem **uma conta Mailgun** e é a única a prover envio. A separação acontece em
+dois níveis distintos, e confundi-los é o erro mais fácil de cometer aqui.
 
-O modelo já nasce com `Provider` e `ProviderAccountId` na entidade de domínio, para que
-credencial por tenant seja uma evolução aditiva se algum cliente exigir conta própria.
+| Nível | Chave | Quem garante |
+|-------|-------|--------------|
+| Produto consumidor ([[Letmesee]], Upfy) | `TenantId`, resolvido da API key | **Esta API** |
+| Cliente final do produto | `UserGroupId` (no Letmesee) | **O produto consumidor** |
+
+A API Email enxerga o Letmesee como **um tenant só** — uma API key. Ela não conhece os
+clientes do Letmesee. Quem impede o cliente A de ver o domínio do cliente B é o próprio
+Letmesee, filtrando por `UserGroupId` na entidade `EmailSendingDomain`.
+
+Quem conecta o DNS é o **cliente final**, pelo produto. É isso que permite que cada cliente
+envie pelo próprio domínio usando a nossa conta Mailgun.
+
+A credencial do provider é configuração do serviço, não dado de tenant. O modelo já nasce
+com `Provider` e `ProviderAccountId` na entidade de domínio, para que credencial por tenant
+seja uma evolução aditiva se algum cliente exigir conta própria.
+
+> Como a conta Mailgun é compartilhada, um domínio mal configurado ou usado para abuso afeta
+> a reputação de envio de **todos** os clientes. Daí duas regras que atravessam as issues:
+> só domínio `active` envia, e o e-mail de teste vai apenas para o endereço do próprio
+> usuário autenticado — nunca para destinatário arbitrário.
 
 ## Contrato de API
 
@@ -157,11 +174,12 @@ Detalhamento em [docs/api/api-email/](../../docs/api/api-email/).
 
 ### Consumidores
 
-| Serviço | Módulo | Uso previsto |
-|---------|--------|--------------|
-| [[Letmesee]] (`leader`) | `Leader.Integration/Email` | Cliente HTTP `IEmailHubService`, espelhando o desenho de `Leader.Integration/SMS` |
-| [[Letmesee]] (`leader`) | `IEmailService` | Migração do SMTP direto, atrás da flag `EmailConfig:UseEmailHub` |
-| [[Letmesee]] (`leader`) | `Leader.API` | Cadastro de domínio de envio pelo cliente final |
+| Serviço | Módulo | Uso |
+|---------|--------|-----|
+| [[Letmesee]] (`leader`) | `Leader.Integration/Email` | Cliente `IEmailHubService`, espelhando o desenho de `Leader.Integration/SMS` |
+| [[Letmesee]] (`leader`) | `Leader.Web` | Conectar domínio pelo cliente final + e-mail de teste |
+| `lms-web-lovable` | Configurações | Tela de conectar domínio |
+| [[Letmesee]] (`leader`) | `IEmailService` | Migração do SMTP direto — **adiada** |
 | Upfy | — | Envio transacional |
 
 Hoje o transacional do Letmesee sai por `MailKitService : IEmailService`
