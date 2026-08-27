@@ -5,7 +5,7 @@ method: POST
 path: /api/v1/webhooks/mailgun/inbound
 version: v1
 tags: [api, email, inbound, webhook]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-08-16
 ---
 
 # API: Recebimento de mensagens
@@ -68,11 +68,13 @@ a autenticação é a assinatura HMAC.
 |-------|-----------|
 | `signature`, `timestamp`, `token` | Autenticação |
 | `recipient`, `sender`, `from`, `subject` | Envelope |
-| `body-plain` | Sempre presente |
+| `body-plain` | Sempre presente no notify parseado — persistido na hora |
 | `body-html` | Partes HTML |
+| `message-url` | URL do MIME armazenado; a **storage key** é o último segmento (`.../messages/{key}`). **Não** é o `token` HMAC |
 | `message-headers` | Headers MIME completos em JSON |
 | `stripped-text`, `stripped-html`, `stripped-signature` | Opcionais — **ausentes se o parsing falhar** |
-| `attachment-count`, `attachment-N`, `content-id-map` | Quando há anexos |
+| `attachment-count`, `attachment-N`, `content-id-map` | `forward()` — arquivos no multipart |
+| `attachments` | `store(notify)` — JSON com `url` do storage; o LEN-32 baixa o binário |
 
 Lista completa em
 [Integração Mailgun](../../../services/api-email/Integração Mailgun.md#o-post-de-inbound).
@@ -100,9 +102,11 @@ errada na config.
 | `401` | Assinatura inválida | Retenta (é o comportamento correto para chave rotacionada) |
 | `5xx` | Falha nossa | Retenta por ~8h: 10min, 15min, 30min, 1h, 2h, 4h |
 
-O handler **persiste e responde**. Buscar o corpo, baixar anexo e notificar consumidor
-acontece fora do request. Processar de forma síncrona antes do `200` é o caminho direto
-para timeout e mensagem duplicada.
+O handler **persiste e responde**. Buscar o MIME no provider acontece fora do request.
+O notify do `store()` já traz `body-plain`/`body-html`; esse corpo é gravado na
+`InboundMessage` imediatamente. O processamento assíncrono usa `message-url` (não o
+`token` HMAC) para enriquecer o MIME. Se o fetch falhar mas o corpo local existir, o
+status fica `processed` — `bodyunavailable` só quando não há conteúdo recuperável.
 
 Domínio desconhecido devolve `406`, nunca `400` — `400` faz o Mailgun insistir por 8 horas
 numa mensagem que nunca vamos aceitar.
@@ -140,12 +144,17 @@ numa mensagem que nunca vamos aceitar.
 ## GET /api/v1/messages/inbound/{id}
 
 Mensagem completa: `bodyPlain`, `bodyHtml`, `strippedText`, `messageHeaders` e a lista de
-anexos com URL de download.
+anexos com URL de download. Cada anexo traz `contentId` e `isInline` (`contentId` não
+vazio = imagem do HTML, não entra na lista de arquivos do Inbox). A URL do storage
+Mailgun **não** é exposta.
 
-O corpo vem do
-`GET /v3/domains/{domain}/messages/{storage_key}` do provider, buscado no processamento
-assíncrono e persistido. Se a busca falhar e a retenção de 3 dias expirar, a mensagem fica
-com `status: "body_unavailable"` — o envelope permanece, o conteúdo não é recuperável.
+O corpo vem do notify (`body-plain` / `body-html`) e, quando a storage key é válida, é
+enriquecido pelo `GET /v3/domains/{domain}/messages/{storage_key}` no processamento
+assíncrono. Anexos do `store(notify)` são baixados **antes** do MIME, com a API key do
+Mailgun, só em hosts `*.api.mailgun.net`. Enquanto o arquivo não está no disco, o GET
+do anexo responde `404 INBOUND_ATTACHMENT_NOT_READY`. `status: "bodyunavailable"` só quando **não há corpo local** e o MIME do
+provider não é mais recuperável. Se o registro estiver `BodyUnavailable` no banco mas
+ainda tiver corpo, o GET expõe `processed`.
 
 ---
 
@@ -161,13 +170,16 @@ sequenceDiagram
 
     R->>P: SMTP → contato@mg.cliente.com.br
     P->>P: route casa → store(notify) + stop()
-    P->>W: POST inbound (signature, token, timestamp, storage key)
+    P->>W: POST inbound (signature, token, timestamp, message-url, body-plain)
     W->>W: valida HMAC + janela + token não repetido
-    W->>W: persiste InboundMessage (status=received)
+    W->>W: persiste InboundMessage (envelope + corpo + metadados de anexo, status=received)
     W-->>P: 200
-    J->>P: GET /v3/domains/{d}/messages/{storage_key}
-    P-->>J: corpo + anexos
-    J->>J: persiste corpo, status=processed
+    J->>P: GET url do storage do anexo (Basic Auth, host Mailgun)
+    P-->>J: bytes (ou 404)
+    J->>J: SaveAsync se houver bytes
+    J->>P: GET /v3/domains/{d}/messages/{storage_key extraída de message-url}
+    P-->>J: MIME completo (ou 404)
+    J->>J: persiste MIME se houver; se 404 e já existe corpo local → processed
     App->>W: GET /api/v1/messages/inbound
 ```
 

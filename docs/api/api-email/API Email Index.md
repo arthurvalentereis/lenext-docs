@@ -2,7 +2,7 @@
 title: API Email Index
 tags: [index, api, email]
 aliases: [API Email Index]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-08-16
 ---
 
 # API Email — catálogo de endpoints

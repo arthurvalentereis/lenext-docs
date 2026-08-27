@@ -5,7 +5,7 @@ method: POST
 path: /api/v1/messages
 version: v1
 tags: [api, email, send]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-08-16
 ---
 
 # API: Envio de mensagens
@@ -100,18 +100,21 @@ correlacionar bounce e reclamação depois.
 
 ## GET /api/v1/messages/{id}
 
-Estado conhecido da mensagem enviada.
+Estado conhecido da mensagem enviada, **incluindo o corpo** (`htmlBody`, `textBody`)
+persistido no envio. A lista (`GET /api/v1/messages`) continua só com o envelope.
 
 ```json
 {
   "id": "3f2a...",
   "providerMessageId": "<20260810120000.1.ABCDEF@mg.cliente.com.br>",
-  "domain": "mg.cliente.com.br",
+  "from": "no-reply@mg.cliente.com.br",
   "to": ["cliente@exemplo.com.br"],
   "subject": "Sua fatura está disponível",
   "status": "queued",
   "acceptedAt": "2026-08-10T12:00:00Z",
-  "lastEventAt": null
+  "lastEventAt": null,
+  "htmlBody": "<p>Olá, sua fatura venceu...</p>",
+  "textBody": "Olá, sua fatura venceu..."
 }
 ```
 

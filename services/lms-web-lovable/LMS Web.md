@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-08-16
 ---
 
 # lms-web-lovable
@@ -33,9 +33,20 @@ Proxy → `production.letmesee.com.br/api`
 
 ## Módulos
 
-Análise de crédito, Localização, CRM, Cobrança, Configurações
+Análise de crédito, Localização, CRM, Cobrança, Configurações, **Inbox**
+
+### Inbox
+
+Rota `/Inbox`, role `Inbox`. Pastas Recebidos e Enviados via
+[GET /api/UserCompany/{id}/email-messages/inbound|sent](../../docs/api/letmesee/Inbox.md).
+Sem domínio conectado, atalho para `/emailDomainConfig`. WhatsApp permanece "Em breve".
+Sem responder nesta fase. Leitura de enviados usa o corpo persistido na [[API Email]].
+Imagens `cid:` (assinatura) viram `data:` no HTML do iframe; "Exibir imagens" só libera `http(s)` remoto.
+
+Isolamento: [[ADR-006 Isolamento de mailbox por UserGroup]] (UserGroup + UserCompany).
 
 ## Relacionado
 
 - [[Letmesee]]
 - [[Análise de Crédito]]
+- [[API Email]]

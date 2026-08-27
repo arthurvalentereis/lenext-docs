@@ -1,7 +1,7 @@
 ---
 title: Análise de Crédito
 tags: [concept, credit]
-last_reviewed: 2026-07-22
+last_reviewed: 2026-08-21
 ---
 
 # Análise de Crédito
@@ -11,6 +11,17 @@ Pedido formal de avaliação de crédito na plataforma Letmesee.
 ## Agregado
 
 `AnalysisRequest` — [[Credit Analytics]]
+
+## Visibilidade operacional
+
+| Ação | Campo | Efeito |
+|---|---|---|
+| **Arquivar** | `IsArchived = true` (+ `ArchivedAt`, `ArchivedByUserId`) | Sai do radar (Em aberto, Retidos, Pré-aprovadas, Pedidos automáticos e contadores). **Não** altera `Approved`, motor nem `HeaderId`. Reversível via **Desarquivar**. |
+| **Remover** | `Status = false` (`remove-request`) | Soft-delete. Pedido deixa de existir nas listagens ativas; **não** é o mesmo que arquivar. |
+
+Arquivados ficam na pasta **Arquivados** (aba Pedidos automáticos no [[LMS Web]]), ordenados por `RequestedDate` desc. Desarquivar limpa a flag e devolve o pedido ao bucket natural.
+
+Endpoints Letmesee (`/api/Credit`): `PATCH archive-request(s)`, `PATCH unarchive-request(s)`, `GET get-all-request-archived`.
 
 ## Fluxos
 
@@ -49,4 +60,5 @@ flowchart TD
 - [[Credit Analytics]]
 - [[Motor de Crédito]]
 - [[Letmesee]]
+- [[LMS Web]]
 - AI Doc Analysis API

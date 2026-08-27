@@ -2,7 +2,7 @@
 title: ADR Index
 tags: [index, adr]
 aliases: [ADR Index]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-08-16
 ---
 
 # Architecture Decision Records
@@ -14,5 +14,7 @@ last_reviewed: 2026-06-28
 | [ADR-002](ADR-002-rabbitmq-direto.md)               | RabbitMQ direto vs MassTransit | accepted |
 | [ADR-003](ADR-003-database-per-bounded-context.md)  | Database-per-bounded-context   | accepted |
 | [ADR-004](ADR-004-secrets-management.md)            | Secrets management             | proposed |
+| [ADR-005](ADR-005-idempotencia-relatorio-agendado.md) | Idempotência do relatório agendado | accepted |
+| [ADR-006](ADR-006-isolamento-mailbox-usergroup.md) | Isolamento de mailbox por UserGroup | accepted |
 
 Template: [adr-template.md](../../templates/adr-template.md)

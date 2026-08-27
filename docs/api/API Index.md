@@ -2,7 +2,7 @@
 title: API Index
 tags: [index, api]
 aliases: [API Index]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-08-16
 ---
 
 # Catálogo de APIs
@@ -11,7 +11,7 @@ last_reviewed: 2026-08-10
 
 | Serviço | Base URL (prod) | Swagger / OpenAPI |
 |---------|-----------------|-------------------|
-| [[Letmesee]] Leader.Web | `https://production.letmesee.com.br/api` | Dev: Swashbuckle |
+| [[Letmesee]] Leader.Web | `https://production.letmesee.com.br/api` | [Letmesee API Index](letmesee/Letmesee API Index.md) · Dev: Swashbuckle |
 | Leader.API | Azure | `Letmesee/server/Leader.API/wwwroot/docs/v1/swagger.json` |
 | [[Motor de Crédito]] | Azure `lms-credit-engine` | Swagger dev |
 | AI Doc Analysis | Azure | Swagger dev |

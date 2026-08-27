@@ -4,7 +4,7 @@ type: api
 status: active
 repo: Letmesee
 tags: [service]
-last_reviewed: 2026-07-22
+last_reviewed: 2026-08-21
 ---
 
 # Letmesee (Leader.Web / Leader.API)
@@ -39,6 +39,7 @@ API monolítica central do LMS — hub de negócio, autenticação, domínios e 
 
 - `CreditEngineController.ProcessEngine` — orquestra consulta bureau + (opcional) motor de decisão
 - Flag `OnlyQuery` em `RequestProcessEngine`: consulta sem política/motor; amarra `header_id` e mantém pedido em aberto (decisão manual). Ver [[Análise de Crédito]].
+- Arquivamento operacional: `IsArchived` em `AnalysisRequest` — `PATCH /api/Credit/archive-request(s)` / `unarchive-request(s)` e `GET /api/Credit/get-all-request-archived`. Diferente de soft-delete (`Status=false`). Ver [[Análise de Crédito]].
 
 ## Filas publicadas
 
@@ -47,6 +48,12 @@ API monolítica central do LMS — hub de negócio, autenticação, domínios e 
 ## Bancos
 
 16+ databases [[SQL Server]] — ver [docs/domain/](../../docs/domain/Domain Index.md)
+
+## Inbox de e-mail
+
+BFF `GET /api/UserCompany/{userCompanyId}/email-messages/inbound|sent` — ver
+[Inbox](../../docs/api/letmesee/Inbox.md). Isolamento por `UserGroup` + `UserCompany`
+via domínio conectado: [[ADR-006 Isolamento de mailbox por UserGroup]].
 
 ## Ambientes
 

@@ -3,7 +3,7 @@ title: "Integração — Mailgun"
 provider: Mailgun (Sinch)
 type: external-api
 tags: [integration, email, mailgun]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-08-16
 ---
 
 # Integração: Mailgun
@@ -385,7 +385,7 @@ anexos.
 |-------|------|-----------|
 | `signature` | string | HMAC-SHA256 — autenticidade |
 | `timestamp` | int | Epoch em segundos |
-| `token` | string | String aleatória de 50 caracteres |
+| `token` | string | String aleatória de 50 caracteres — **só autenticação HMAC**, não é storage key |
 | `recipient` | string | Destinatário (SMTP RCPT TO) |
 | `sender` | string | Remetente (SMTP MAIL FROM) |
 | `from` | string | Valor do header `From` |
@@ -393,6 +393,7 @@ anexos.
 | `body-plain` | string | Corpo texto (gerado a partir do HTML se só houver HTML) |
 | `body-html` | array | Partes `text/html` em UTF-8 |
 | `message-headers` | string | Headers MIME completos, em JSON, na ordem original |
+| `message-url` | string | URL do MIME em `store(notify=...)`; a storage key é o segmento depois de `/messages/` |
 
 **Campos opcionais (parsing bem-sucedido)**
 
@@ -407,11 +408,15 @@ que existem**.
 
 **Anexos**
 
-| Campo | Descrição |
-|-------|-----------|
-| `attachment-count` | Quantidade |
-| `attachment-1`, `attachment-2`, … | Arquivos, numerados a partir de 1 |
-| `content-id-map` | JSON mapeando `Content-ID` → nome do anexo (imagens inline) |
+`store(notify)` e `forward()` descrevem anexo de jeitos diferentes. A [[API Email]] aceita os dois.
+
+| Campo | Quando | Descrição |
+|-------|--------|-----------|
+| `attachments` | `store(notify)` | JSON `[{ name, content-type, size, url }]`. O binário **não** vem no POST — a URL é do storage Mailgun e exige Basic Auth (`api` + API key). Só hosts `*.api.mailgun.net`. |
+| `attachment-count`, `attachment-1`, … | `forward()` | Arquivos multipart, numerados a partir de 1 |
+| `content-id-map` | inline | JSON `{ "<cid>": "attachment-1" }` — liga imagem do HTML (`src="cid:…"`) ao anexo |
+
+Imagem de assinatura Outlook (`multipart/related`) entra em `attachments` + `content-id-map`, não em `form.Files`. O webhook persiste metadados; o LEN-32 baixa os bytes. `ContentId` preenchido = inline (corpo); vazio = arquivo da lista de anexos.
 
 **MIME cru**: se a URL de destino terminar em `mime` ou `raw-mime`, o Mailgun envia
 `body-mime` com o MIME completo **no lugar** dos campos parseados. Útil quando é preciso
@@ -497,7 +502,7 @@ sequenceDiagram
 
     Remetente->>MG: SMTP → contato@mg.cliente.com.br (via MX)
     MG->>MG: avalia routes por prioridade
-    MG->>API: POST /webhooks/mailgun/inbound (signature, token, timestamp, storage key)
+    MG->>API: POST /webhooks/mailgun/inbound (signature, token, timestamp, message-url, body)
     API->>API: valida assinatura + janela de tempo
     API->>API: persiste mensagem recebida
     API-->>MG: 200 (rápido)
