@@ -61,6 +61,18 @@ No pedido de crédito, o responsável do vendedor preenche o **Coordenador de ve
 - ao abrir um pedido que já tem vendedor e está sem coordenador. O valor só é gravado quando a pessoa salva.
 
 O campo continua editável. Se o novo vendedor não tem responsável, um coordenador escolhido à mão é mantido.
+### Painel de cobrança: visão da situação
+
+Na visão geral (`/defaultingManagment`), a engrenagem do card de situação escolhe o que os gráficos contam. A escolha fica no `localStorage`, por usuário e empresa, e usa os dados já carregados na página, sem consulta nova.
+
+| Visão | Situação usada |
+|-------|----------------|
+| Cliente (padrão) | A do cliente |
+| Título | A do próprio título |
+| Contrato | A do título vencido há mais tempo que tenha situação; o contrato não tem situação própria |
+
+Na visão por contrato, títulos sem contrato ficam fora da conta e o card mostra quantos são.
+Regra em `src/pages/Defaulting/DefaultingManagment/components/OverviewSummaryPanel/situationRecords.ts`; domínio em [[defaulting-collections|Defaulting Collections]].
 
 ## Relacionado
 
