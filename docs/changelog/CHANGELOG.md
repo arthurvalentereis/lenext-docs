@@ -14,6 +14,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/).
 - ADRs 000–004
 - 13 templates, 6 regras Cursor
 - 15+ conceitos em `concepts/`
+- Regra de cor do resultado por métrica em `concepts/Motor de Crédito.md`
 
 ### Changed
 

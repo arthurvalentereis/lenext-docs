@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-08-16
+last_reviewed: 2026-12-29
 ---
 
 # lms-web-lovable
@@ -44,6 +44,11 @@ Sem responder nesta fase. Leitura de enviados usa o corpo persistido na [[API Em
 Imagens `cid:` (assinatura) viram `data:` no HTML do iframe; "Exibir imagens" só libera `http(s)` remoto.
 
 Isolamento: [[ADR-006 Isolamento de mailbox por UserGroup]] (UserGroup + UserCompany).
+
+### Análise de crédito: esteira do motor
+
+O modal "Avaliação do motor de crédito" (PJ e PF) mostra o resultado em etapas, com pin por métrica. A tabela de métricas e as faixas ficam recolhidas em "Ver política completa".
+Regra em `src/components/CreditAnalytics/CreditEngineExecutionSummary/metricPipeline.ts`; critérios de cor em [[Motor de Crédito]].
 
 ## Relacionado
 
