@@ -17,6 +17,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/).
 - Regra de cor do resultado por métrica em `concepts/Motor de Crédito.md`
 - Hierarquia de funcionários (responsável, liderados e organograma) em `docs/domain/identity-and-access.md` e `services/lms-web-lovable/LMS Web.md`
 - Visão da situação por cliente, título ou contrato no painel de cobrança, em `services/lms-web-lovable/LMS Web.md`
+- Envio de notificação em massa por contrato no painel de cobrança, em `services/lms-web-lovable/LMS Web.md`
 
 ### Changed
 

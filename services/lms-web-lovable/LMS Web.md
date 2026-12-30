@@ -74,6 +74,19 @@ Na visão geral (`/defaultingManagment`), a engrenagem do card de situação esc
 Na visão por contrato, títulos sem contrato ficam fora da conta e o card mostra quantos são.
 Regra em `src/pages/Defaulting/DefaultingManagment/components/OverviewSummaryPanel/situationRecords.ts`; domínio em [[defaulting-collections|Defaulting Collections]].
 
+### Painel de cobrança: envio em massa por contrato
+
+Na aba Inadimplentes, a visão por contrato permite marcar vários contratos e usar **Enviar notificação**, que abre a mesma janela de envio da visão por títulos.
+
+- Entram só os títulos dos contratos marcados que passam nos filtros da tela. São os mesmos da coluna Títulos.
+- A caixa do cabeçalho marca todas as páginas do resultado.
+- A linha "Sem contrato" não pode ser marcada, porque junta títulos de clientes diferentes.
+- Não há limite. Acima de 500 títulos, a tela mostra os totais e pede confirmação.
+- A seleção é limpa ao fechar a barra, trocar de visão, mudar um filtro do painel ou concluir o envio. Se o envio falhar ou for cancelado, ela é mantida.
+
+O e-mail sai por cliente e credor, não por contrato: dois contratos do mesmo cliente e credor geram um e-mail só. O envio segue pela fila [[email_sender]].
+Regra em `src/pages/Defaulting/DefaultingManagment/utils/rentContractGroups.ts`.
+
 ## Relacionado
 
 - [[Letmesee]]
