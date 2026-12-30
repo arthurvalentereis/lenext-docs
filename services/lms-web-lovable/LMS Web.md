@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # lms-web-lovable
@@ -49,6 +49,19 @@ Isolamento: [[ADR-006 Isolamento de mailbox por UserGroup]] (UserGroup + UserCom
 
 O modal "Avaliação do motor de crédito" (PJ e PF) mostra o resultado em etapas, com pin por métrica. A tabela de métricas e as faixas ficam recolhidas em "Ver política completa".
 Regra em `src/components/CreditAnalytics/CreditEngineExecutionSummary/metricPipeline.ts`; critérios de cor em [[Motor de Crédito]].
+
+### Painel de cobrança: visão da situação
+
+Na visão geral (`/defaultingManagment`), a engrenagem do card de situação escolhe o que os gráficos contam. A escolha fica no `localStorage`, por usuário e empresa, e usa os dados já carregados na página, sem consulta nova.
+
+| Visão | Situação usada |
+|-------|----------------|
+| Cliente (padrão) | A do cliente |
+| Título | A do próprio título |
+| Contrato | A do título vencido há mais tempo que tenha situação; o contrato não tem situação própria |
+
+Na visão por contrato, títulos sem contrato ficam fora da conta e o card mostra quantos são.
+Regra em `src/pages/Defaulting/DefaultingManagment/components/OverviewSummaryPanel/situationRecords.ts`; domínio em [[defaulting-collections|Defaulting Collections]].
 
 ## Relacionado
 
