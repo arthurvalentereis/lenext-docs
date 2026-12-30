@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # lms-web-lovable
@@ -49,6 +49,30 @@ Isolamento: [[ADR-006 Isolamento de mailbox por UserGroup]] (UserGroup + UserCom
 
 O modal "Avaliação do motor de crédito" (PJ e PF) mostra o resultado em etapas, com pin por métrica. A tabela de métricas e as faixas ficam recolhidas em "Ver política completa".
 Regra em `src/components/CreditAnalytics/CreditEngineExecutionSummary/metricPipeline.ts`; critérios de cor em [[Motor de Crédito]].
+
+### Funcionários e organograma
+
+Em Minha Organização > Funcionários e beneficiários (`/myOrganization?section=funcionarios`), o cadastro e a edição têm os campos **Responsável** e **Liderados**, e a aba **Organograma** mostra a árvore da empresa. Quem não tem vínculo aparece em "Sem responsável". Quem acessa a tela vê o organograma.
+A montagem da árvore e a checagem de ciclo ficam em `src/lib/employeeHierarchy.ts`; a API repete a validação. Regras em [[identity-and-access|Identity and Access]].
+
+No pedido de crédito, o responsável do vendedor preenche o **Coordenador de vendas**:
+
+- ao escolher ou trocar o vendedor, na criação e na edição;
+- ao abrir um pedido que já tem vendedor e está sem coordenador. O valor só é gravado quando a pessoa salva.
+
+O campo continua editável. Se o novo vendedor não tem responsável, um coordenador escolhido à mão é mantido.
+### Painel de cobrança: visão da situação
+
+Na visão geral (`/defaultingManagment`), a engrenagem do card de situação escolhe o que os gráficos contam. A escolha fica no `localStorage`, por usuário e empresa, e usa os dados já carregados na página, sem consulta nova.
+
+| Visão | Situação usada |
+|-------|----------------|
+| Cliente (padrão) | A do cliente |
+| Título | A do próprio título |
+| Contrato | A do título vencido há mais tempo que tenha situação; o contrato não tem situação própria |
+
+Na visão por contrato, títulos sem contrato ficam fora da conta e o card mostra quantos são.
+Regra em `src/pages/Defaulting/DefaultingManagment/components/OverviewSummaryPanel/situationRecords.ts`; domínio em [[defaulting-collections|Defaulting Collections]].
 
 ## Relacionado
 
