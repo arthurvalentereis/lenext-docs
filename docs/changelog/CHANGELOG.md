@@ -15,6 +15,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/).
 - 13 templates, 6 regras Cursor
 - 15+ conceitos em `concepts/`
 - Regra de cor do resultado por métrica em `concepts/Motor de Crédito.md`
+- Saúde financeira do cliente: contrato em `docs/api/letmesee/` e regras em `docs/domain/customer.md`
 
 ### Changed
 
