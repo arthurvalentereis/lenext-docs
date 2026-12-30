@@ -2,7 +2,7 @@
 title: Lenext Documentation Index
 tags: [index, portal]
 aliases: [Lenext Documentation Index, Lenext Docs Index]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-12-30
 ---
 
 # Lenext Docs — Living Documentation Platform
@@ -27,6 +27,7 @@ Ver [[Services Index]] — índice completo de deployáveis.
 | Onboarding | [[Onboarding Index]] |
 | Diagramas | [[Diagrams Index]] |
 | Conceitos | [RabbitMQ.md](concepts/RabbitMQ.md) |
+| Changelog | [[CHANGELOG\|Changelog]] |
 | Templates | [[Templates Index]] |
 
 ## Convenções de nomenclatura (Obsidian)

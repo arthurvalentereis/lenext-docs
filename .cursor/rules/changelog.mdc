@@ -1,0 +1,37 @@
+---
+description: Changelog — um documento datado por entrega e índice resumido em CHANGELOG.md
+globs: docs/changelog/**
+alwaysApply: false
+---
+
+# Changelog
+
+O changelog é a fonte para comunicar novidades aos clientes. Cada entrega tem o seu documento, sempre com a data em que foi implementada, e o `CHANGELOG.md` é só o índice.
+
+## Ao registrar uma mudança
+
+1. Crie `docs/changelog/{ano}/{AAAA-MM-DD} {Título}.md` com o modelo [changelog-template.md](../../templates/changelog-template.md).
+2. Acrescente **uma linha** no topo da tabela do ano em `docs/changelog/CHANGELOG.md`. Ano novo: crie a seção acima da anterior.
+
+Uma entrega = um documento. Não junte entregas diferentes e não escreva detalhe no índice. Ajuste feito antes de a entrega ir ao ar entra no documento que já existe.
+
+## Campos obrigatórios
+
+| Campo | Valor |
+|-------|-------|
+| `implemented_at` | Dia em que o PR do código foi aberto, no horário de Brasília (`AAAA-MM-DD`). Igual à data do nome do arquivo e do índice. Não muda depois |
+| `change_type` | `novidade`, `melhoria`, `correcao` ou `interno` |
+| `audience` | `cliente` se o usuário do sistema percebe a mudança; senão, `interno` |
+| `services` | Pastas em `services/` afetadas |
+| `card` / `pr` | Card da Azure (`AB#123`) e link do PR do código; vazio se não houver |
+
+## Texto
+
+- **Resumo** e **O que mudou** na linguagem do cliente, sem termo técnico: é deles que sai o e-mail marketing.
+- Detalhe técnico fica na nota do serviço ou do domínio, ligada em **Relacionado**.
+- Nunca cite nome de cliente, dado sensível, falha de segurança ou credencial.
+- Implementado não quer dizer publicado: confirme que está em produção antes de comunicar a clientes.
+
+## O que não entra
+
+Correção de texto da própria documentação e mudança interna sem efeito para o usuário ou para a operação.
