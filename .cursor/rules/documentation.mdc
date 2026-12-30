@@ -32,6 +32,7 @@ Use templates em `templates/` para novos artefatos (ADR, API, Evento, Serviço, 
 
 - Atualize `last_reviewed` ao modificar documentos
 - Mudança de código sem doc = dívida técnica — sincronize no mesmo PR quando possível
+- Toda entrega ganha um documento datado em `docs/changelog/{ano}/` e uma linha no índice — ver `changelog.mdc`
 - ADR quando decisão arquitetural irreversível ou de alto impacto
 
 ## IA-friendly
