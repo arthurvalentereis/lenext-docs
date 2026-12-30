@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-30
 ---
 
 # lms-web-lovable
@@ -49,6 +49,11 @@ Isolamento: [[ADR-006 Isolamento de mailbox por UserGroup]] (UserGroup + UserCom
 
 O modal "Avaliação do motor de crédito" (PJ e PF) mostra o resultado em etapas, com pin por métrica. A tabela de métricas e as faixas ficam recolhidas em "Ver política completa".
 Regra em `src/components/CreditAnalytics/CreditEngineExecutionSummary/metricPipeline.ts`; critérios de cor em [[Motor de Crédito]].
+
+### Funcionários e organograma
+
+Em Minha Organização > Funcionários e beneficiários (`/myOrganization?section=funcionarios`), o cadastro e a edição têm os campos **Responsável** e **Liderados**, e a aba **Organograma** mostra a árvore da empresa. Quem não tem vínculo aparece em "Sem responsável". Quem acessa a tela vê o organograma.
+A montagem da árvore e a checagem de ciclo ficam em `src/lib/employeeHierarchy.ts`; a API repete a validação. Regras em [[identity-and-access|Identity and Access]].
 
 ## Relacionado
 
