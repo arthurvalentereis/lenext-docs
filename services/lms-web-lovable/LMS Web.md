@@ -55,6 +55,13 @@ Regra em `src/components/CreditAnalytics/CreditEngineExecutionSummary/metricPipe
 Em Minha Organização > Funcionários e beneficiários (`/myOrganization?section=funcionarios`), o cadastro e a edição têm os campos **Responsável** e **Liderados**, e a aba **Organograma** mostra a árvore da empresa. Quem não tem vínculo aparece em "Sem responsável". Quem acessa a tela vê o organograma.
 A montagem da árvore e a checagem de ciclo ficam em `src/lib/employeeHierarchy.ts`; a API repete a validação. Regras em [[identity-and-access|Identity and Access]].
 
+No pedido de crédito, o responsável do vendedor preenche o **Coordenador de vendas**:
+
+- ao escolher ou trocar o vendedor, na criação e na edição;
+- ao abrir um pedido que já tem vendedor e está sem coordenador. O valor só é gravado quando a pessoa salva.
+
+O campo continua editável. Se o novo vendedor não tem responsável, um coordenador escolhido à mão é mantido.
+
 ## Relacionado
 
 - [[Letmesee]]
