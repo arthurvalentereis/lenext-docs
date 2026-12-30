@@ -23,6 +23,7 @@ mesmo no envio automático, no envio manual e na prévia. O job e o worker da fi
 | Método | Caminho | Descrição |
 |--------|---------|-----------|
 | GET | `/api/Manager/email-template-variables` | Variáveis aceitas, com nome, descrição, exemplo e onde valem |
+| POST | `/api/Manager/email-template-preview` | Assunto e corpo com dados de exemplo, para a prévia da tela; não grava nem envia |
 | GET | `/api/Manager/get-all-user-sending-email` | Modelos do grupo |
 | POST | `/api/Manager/add-user-sending-email` | Cria um modelo |
 | PUT | `/api/Manager/update-user-sending-email` | Altera um modelo |
