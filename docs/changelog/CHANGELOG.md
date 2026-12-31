@@ -12,6 +12,18 @@ last_reviewed: 2026-12-30
 - **Data:** dia em que a mudança foi implementada, ou seja, em que o PR do código foi aberto. Não é a data de publicação em produção.
 - **Público:** `cliente` é o que o usuário do sistema percebe e pode virar comunicação; `interno` é só para o time.
 
+- Plataforma Living Documentation inicial (`lenext-docs`)
+- 19 serviços documentados em `services/`
+- 14 bounded contexts em `docs/domain/`
+- 10 filas RabbitMQ em `docs/events/`
+- C4 Context, Containers, Components
+- ADRs 000–004
+- 13 templates, 6 regras Cursor
+- 15+ conceitos em `concepts/`
+- Regra de cor do resultado por métrica em `concepts/Motor de Crédito.md`
+- Hierarquia de funcionários (responsável, liderados e organograma) em `docs/domain/identity-and-access.md` e `services/lms-web-lovable/LMS Web.md`
+- Visão da situação por cliente, título ou contrato no painel de cobrança, em `services/lms-web-lovable/LMS Web.md`
+- Envio de notificação em massa por contrato no painel de cobrança, em `services/lms-web-lovable/LMS Web.md`
 Como registrar: [regra de changelog](../../.cursor/rules/changelog.mdc) e [modelo](../../templates/changelog-template.md).
 
 ## 2026
