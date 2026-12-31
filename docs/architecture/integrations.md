@@ -1,7 +1,7 @@
 ---
 title: Integrações Lenext
 tags: [architecture, integrations]
-last_reviewed: 2026-08-10
+last_reviewed: 2026-12-30
 aliases: [Integrações Lenext]
 ---
 
@@ -14,6 +14,12 @@ Catálogo de sistemas externos consumidos pelo ecossistema Lenext.
 | Integração | Consumidor | Propósito |
 |------------|------------|-----------|
 | [[Asaas]] | [[Lenext Banking]], [[Letmesee]], [[TaskManager]] | Boletos, PIX, cartão, webhooks |
+
+## ERP
+
+| Integração | Consumidor | Propósito |
+|------------|------------|-----------|
+| Nomus | [[Nomus ERP Synchronizer Job]] | Clientes, fornecedores, contas a receber e a pagar |
 
 ## Bureaus e crédito
 

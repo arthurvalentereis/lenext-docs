@@ -30,5 +30,6 @@ last_reviewed: 2026-08-10
 | Automatic Billing Worker | Worker | [Automatic Billing Worker](letmesee-automatic-billing-queue-worker/Automatic Billing Worker.md) | `03-workers/letmesee-automatic-billing-queue-worker` |
 | Sales Report Worker | Worker | [Sales Report Worker](letmesee-sales-report-worker/Sales Report Worker.md) | `03-workers/letmesee-sales-report-worker` |
 | Billing Subscriptions Job | Job | [Billing Subscriptions Job](lms-billing-subscriptions-job/Billing Subscriptions Job.md) | `02-jobs/lms-billing-subscriptions-job` |
+| Nomus ERP Synchronizer Job | Job | [Nomus ERP Synchronizer Job](lms-nomus-erp-synchronizer-job/Nomus ERP Synchronizer Job.md) | `02-jobs/lms-nomus-erp-synchronizer-job` |
 | Producer Email Job | Job | [Producer Email Job](letmesee-producer-email-task-job/Producer Email Job.md) | `02-jobs/letmesee-producer-email-task-job` |
 | Sales Report Job | Job | [Sales Report Job](letmesee-sales-report-job/Sales Report Job.md) | `02-jobs/letmesee-sales-report-job` |
