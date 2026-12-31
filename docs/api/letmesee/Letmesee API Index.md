@@ -11,6 +11,7 @@ Contratos do [[Letmesee]] (Leader.Web) documentados no hub. O restante permanece
 
 | Recurso | Doc |
 |---------|-----|
+| Alteração em massa de clientes e títulos | [Alteração em massa](<Alteração em massa.md>) |
 | Contas a pagar de fornecedores | [Contas a pagar de fornecedores](<Contas a pagar de fornecedores.md>) |
 | Inbox de e-mail | [Inbox](Inbox.md) |
 | Modelo de e-mail de cobrança | [Modelo de E-mail](Modelo%20de%20E-mail.md) |

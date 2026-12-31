@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 # lms-web-lovable
@@ -86,6 +86,37 @@ Na aba Inadimplentes, a visão por contrato permite marcar vários contratos e u
 
 O e-mail sai por cliente e credor, não por contrato: dois contratos do mesmo cliente e credor geram um e-mail só. O envio segue pela fila [[email_sender]].
 Regra em `src/pages/Defaulting/DefaultingManagment/utils/rentContractGroups.ts`.
+
+### Ações em massa em clientes e títulos
+
+As tabelas usam a mesma barra e a mesma janela **Alterar dados**. Só muda o que a pessoa preencher; o resto fica como está.
+
+| Onde | Alterar dados | Outras ações |
+|------|---------------|--------------|
+| Gestão de clientes | Situação, tipo, responsável comercial, analista de cobrança, limite de crédito | Enviar notificação, higienizar, excluir |
+| Inadimplentes por cliente | Situação de cobrança, tipo, analista de cobrança | Enviar notificação, higienizar |
+| Recebíveis, inadimplentes por título e títulos na ficha do cliente | Situação, natureza, fila de cobrança | Enviar notificação, confirmar pagamento, excluir |
+| Inadimplentes por contrato | Não tem | Enviar notificação |
+
+- Nas listas de clientes, as marcações das abas Pessoa Jurídica e Pessoa Física somam.
+- **Enviar notificação** por cliente leva todos os títulos em aberto. A janela avisa quantos clientes ficaram de fora por não ter título.
+- A janela bloqueia título pago em fila e título vencido em fila preventiva, e mostra quais são.
+- Se a ação falhar, a seleção é mantida.
+- Em Recebíveis, a barra tem também o reenvio à assessoria quando há título com falha no envio.
+
+Código em `src/components/BulkEdit`; rotas em [[Alteração em massa]].
+
+### Ações em massa na janela da fila de cobrança
+
+Na visão geral do painel, abrir uma fila (em Linha, Cards ou Régua) mostra os clientes, títulos e contratos dela. As três visões têm as mesmas ações em massa da aba Inadimplentes.
+
+- Em título e contrato, a ação vale só para os títulos da fila aberta.
+- Em cliente, **Alterar dados** muda o cliente em todas as filas, e **Enviar notificação** leva também os títulos em aberto que não são daquela fila. A janela avisa nos dois casos.
+- Depois da ação, a janela continua aberta, com listas e totais atualizados, mesmo que a fila fique vazia.
+- Trocar de visão ou de filtro, fechar a janela ou concluir a ação limpa a seleção. Trocar entre Pessoa Jurídica e Pessoa Física não limpa.
+
+O carregamento em esqueleto da lista de filas aparece só quando ainda não há filas na tela, porque a janela fica dentro dessa lista e fecharia junto.
+Código em `src/pages/Defaulting/DefaultingManagment/BillingQueueModal`.
 
 ### Fornecedores e contas a pagar
 
