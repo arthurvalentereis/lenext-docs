@@ -36,6 +36,7 @@ flowchart TB
         ExportWorker[export-report-worker]
         BillingJob[billing-subscriptions-job]
         EmailJob[producer-email-job]
+        NomusJob[nomus-erp-synchronizer-job]
         ReportWorker[sales-report-worker]
     end
 
@@ -66,6 +67,7 @@ flowchart TB
     CEWorker --> CreditEngine
     CEWorker --> LeaderWeb
     BillingJob --> Banking
+    NomusJob --> LeaderWeb
 ```
 
 ## APIs e backends
