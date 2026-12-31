@@ -2,7 +2,7 @@
 title: Templates Index
 tags: [index, templates]
 aliases: [Templates Index]
-last_reviewed: 2026-06-28
+last_reviewed: 2026-12-30
 ---
 
 # Templates
@@ -24,3 +24,4 @@ Templates padronizados para Living Documentation. Use com Templater (Obsidian) o
 | Job | [job-template.md](job-template.md) | Jobs agendados |
 | Runbook | [runbook-template.md](runbook-template.md) | Operações |
 | Post Mortem | [postmortem-template.md](postmortem-template.md) | Incidentes |
+| Changelog | [changelog-template.md](changelog-template.md) | Uma entrega, com a data de implementação |
