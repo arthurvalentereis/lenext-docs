@@ -16,6 +16,7 @@ aliases: [Lenext Home, Mapa de Conhecimento]
 - [[Events Index]] — filas RabbitMQ
 - [[ADR Index]] — decisões arquiteturais
 - [[Diagrams Index]] — diagramas Mermaid
+- [[CHANGELOG|Changelog]] — mudanças por data de implementação
 
 ## Arquitetura
 
