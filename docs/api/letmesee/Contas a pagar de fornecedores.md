@@ -35,7 +35,7 @@ Consultas da tela Fornecedores do [[LMS Web]]. Regras em [[supplier|Supplier]].
 | search | listas | omitido | Nome, documento, código ou categoria; nos títulos, também o número |
 | page, pageSize | listas | 1, 10 | Até 100 por página |
 | filter | suppliers | `all` | `pj`, `pf`, `overdue`, `inactive-open`, `no-document` |
-| sort | suppliers | `overdue` | `name`, `open`, `next-due`, `paid` |
+| sort, descending | listas | ordem da lista, `false` | Nome da coluna na resposta, como `openAmount`, e o sentido. Vale também no Excel |
 | paid | titles | `false` | `true` para os pagos |
 | filter | titles em aberto | `all` | `overdue`, `today`, `next7`, `duplicate` |
 | from, to | titles pagos | mês atual | Período do pagamento |
