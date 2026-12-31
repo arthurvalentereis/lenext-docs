@@ -21,7 +21,7 @@ Consultas da tela Fornecedores do [[LMS Web]]. Regras em [[supplier|Supplier]].
 
 | Método | Caminho | Descrição |
 |--------|---------|-----------|
-| GET | `/api/supplierPayables/overview` | Totais, prazos, saída de caixa, contas que pedem ação e gastos |
+| GET | `/api/supplierPayables/overview` | Totais, prazos, saída de caixa, a vencer por semana (12 semanas a partir de amanhã), contas que pedem ação e gastos |
 | GET | `/api/supplierPayables/suppliers` | Fornecedores PF e PJ, com saldos e contagem por filtro |
 | GET | `/api/supplierPayables/suppliers/excel` | Mesma lista em Excel, com os filtros aplicados |
 | GET | `/api/supplierPayables/titles` | Títulos em aberto ou pagos, com o total do filtro |
