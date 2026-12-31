@@ -19,6 +19,7 @@ Como registrar: [regra de changelog](../../.cursor/rules/changelog.mdc) e [model
 | Data | Mudança | Tipo | Público |
 |------|---------|------|---------|
 | 2026-12-30 | [Alteração em massa de clientes e títulos](2026/2026-12-30%20Altera%C3%A7%C3%A3o%20em%20massa%20de%20clientes%20e%20t%C3%ADtulos.md) | novidade | cliente |
+| 2026-12-30 | [Fornecedores com visão geral e contas a pagar](2026/2026-12-30%20Fornecedores%20com%20vis%C3%A3o%20geral%20e%20contas%20a%20pagar.md) | melhoria | cliente |
 | 2026-12-30 | [Envio de notificação em massa por contrato](2026/2026-12-30%20Envio%20de%20notifica%C3%A7%C3%A3o%20em%20massa%20por%20contrato.md) | novidade | cliente |
 | 2026-12-30 | [Variáveis no assunto do e-mail de cobrança](2026/2026-12-30%20Vari%C3%A1veis%20no%20assunto%20do%20e-mail%20de%20cobran%C3%A7a.md) | novidade | cliente |
 | 2026-12-30 | [Painel de cobrança por cliente, título ou contrato](2026/2026-12-30%20Painel%20de%20cobran%C3%A7a%20por%20cliente%2C%20t%C3%ADtulo%20ou%20contrato.md) | novidade | cliente |
