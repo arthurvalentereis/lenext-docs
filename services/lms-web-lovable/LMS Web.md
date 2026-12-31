@@ -87,6 +87,25 @@ Na aba Inadimplentes, a visão por contrato permite marcar vários contratos e u
 O e-mail sai por cliente e credor, não por contrato: dois contratos do mesmo cliente e credor geram um e-mail só. O envio segue pela fila [[email_sender]].
 Regra em `src/pages/Defaulting/DefaultingManagment/utils/rentContractGroups.ts`.
 
+### Ações em massa em clientes e títulos
+
+As tabelas usam a mesma barra e a mesma janela **Alterar dados**. Só muda o que a pessoa preencher; o resto fica como está.
+
+| Onde | Alterar dados | Outras ações |
+|------|---------------|--------------|
+| Gestão de clientes | Situação, tipo, responsável comercial, analista de cobrança, limite de crédito | Enviar notificação, higienizar, excluir |
+| Inadimplentes por cliente | Situação de cobrança, tipo, analista de cobrança | Enviar notificação, higienizar |
+| Recebíveis, inadimplentes por título e títulos na ficha do cliente | Situação, natureza, fila de cobrança | Enviar notificação, confirmar pagamento, excluir |
+| Inadimplentes por contrato | Não tem | Enviar notificação |
+
+- Nas listas de clientes, as marcações das abas Pessoa Jurídica e Pessoa Física somam.
+- **Enviar notificação** por cliente leva todos os títulos em aberto. A janela avisa quantos clientes ficaram de fora por não ter título.
+- A janela bloqueia título pago em fila e título vencido em fila preventiva, e mostra quais são.
+- Se a ação falhar, a seleção é mantida.
+- Em Recebíveis, a barra tem também o reenvio à assessoria quando há título com falha no envio.
+
+Código em `src/components/BulkEdit`; rotas em [[Alteração em massa]].
+
 ## Relacionado
 
 - [[Letmesee]]
