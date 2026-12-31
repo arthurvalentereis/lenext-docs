@@ -4,7 +4,7 @@ type: frontend
 status: active
 repo: lms-web-lovable
 tags: [service]
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 ---
 
 # lms-web-lovable
@@ -105,6 +105,18 @@ As tabelas usam a mesma barra e a mesma janela **Alterar dados**. Só muda o que
 - Em Recebíveis, a barra tem também o reenvio à assessoria quando há título com falha no envio.
 
 Código em `src/components/BulkEdit`; rotas em [[Alteração em massa]].
+
+### Ações em massa na janela da fila de cobrança
+
+Na visão geral do painel, abrir uma fila (em Linha, Cards ou Régua) mostra os clientes, títulos e contratos dela. As três visões têm as mesmas ações em massa da aba Inadimplentes.
+
+- Em título e contrato, a ação vale só para os títulos da fila aberta.
+- Em cliente, **Alterar dados** muda o cliente em todas as filas, e **Enviar notificação** leva também os títulos em aberto que não são daquela fila. A janela avisa nos dois casos.
+- Depois da ação, a janela continua aberta, com listas e totais atualizados, mesmo que a fila fique vazia.
+- Trocar de visão ou de filtro, fechar a janela ou concluir a ação limpa a seleção. Trocar entre Pessoa Jurídica e Pessoa Física não limpa.
+
+O carregamento em esqueleto da lista de filas aparece só quando ainda não há filas na tela, porque a janela fica dentro dessa lista e fecharia junto.
+Código em `src/pages/Defaulting/DefaultingManagment/BillingQueueModal`.
 
 ## Relacionado
 
