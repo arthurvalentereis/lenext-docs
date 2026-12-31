@@ -118,6 +118,13 @@ Na visão geral do painel, abrir uma fila (em Linha, Cards ou Régua) mostra os 
 O carregamento em esqueleto da lista de filas aparece só quando ainda não há filas na tela, porque a janela fica dentro dessa lista e fecharia junto.
 Código em `src/pages/Defaulting/DefaultingManagment/BillingQueueModal`.
 
+### Fornecedores e contas a pagar
+
+A tela `/Suppliers` tem as abas Visão geral, Fornecedores e Contas a pagar. Totais, filtros e paginação são calculados pela [API de contas a pagar](<../../docs/api/letmesee/Contas a pagar de fornecedores.md>). Pagar, incluir, editar ou excluir atualiza as abas sem recarregar a página.
+As listas usam a tabela padrão (`DataTablePrimeReact`) no modo `server`: busca, ordenação e página vão para a API, e as colunas não têm menu de filtro.
+A tela `/BillsToPay`, do menu Financeiro, é outra: mostra lançamentos bancários.
+Código em `src/pages/SupplierManagement/Supplier/payables`; regras em [[supplier|Supplier]].
+
 ## Relacionado
 
 - [[Letmesee]]
